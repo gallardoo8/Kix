@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>KIX — Demo sin React</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-neutral-100 min-h-screen">
+  <!-- Header -->
+  <header class="site-header fixed top-0 left-0 right-0 bg-white border-b z-50">
+    <div class="container px-4 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-8">
+        <h1 class="site-logo text-neutral-950 cursor-pointer" id="logo">KIX</h1>
+        <nav class="main-nav hidden-md" aria-label="Navegación principal">
+          <button class="nav-btn" data-scroll="hero">Inicio</button>
+          <button class="nav-btn" data-scroll="collection">Colección</button>
+          <button class="nav-btn" data-scroll="universe">Universo Kix</button>
+          <button class="nav-btn" data-scroll="blog">Blog</button>
+          <button class="nav-btn" data-scroll="faq">FAQ</button>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <div class="search-wrapper relative hidden-md">
+          <input id="searchInput" class="search-input" placeholder="Buscar pares..." />
+          <svg class="search-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M14 14L11.1066 11.1067" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.33333"></path>
+            <circle cx="7" cy="7" r="4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.33333"></circle>
+          </svg>
+        </div>
+
+        <button class="icon-btn" id="profileBtn" title="Perfil">
+          <!-- simple user icon -->
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 20a8 8 0 0116 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+
+        <button class="icon-btn relative" id="cartBtn" title="Carrito">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 6h15l-1.5 9h-12z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span id="cartCount" class="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="pt-28">
+    <!-- Hero -->
+    <section id="hero" class="hero-section" ref="hero">
+      <div class="container px-4 py-20 flex gap-8 items-center">
+        <div class="hero-left">
+          <h2 class="hero-title">KIX — Universo de Sneakers</h2>
+          <p class="hero-sub">Ediciones limitadas, colaboraciones y la cultura del streetwear.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" data-scroll="collection">Ver colección</button>
+            <button class="btn" data-scroll="universe">Explorar Universo</button>
+          </div>
+        </div>
+        <div class="hero-right">
+          <img src="https://via.placeholder.com/520x340?text=Hero+Image" alt="Hero" class="hero-image" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Collection -->
+    <section id="collection" class="section collection-section">
+      <div class="container px-4 py-12">
+        <h3 class="section-title">Colección destacada</h3>
+        <div id="productsGrid" class="products-grid">
+          <!-- cards injected by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Universe Kix -->
+    <section id="universe" class="section">
+      <div class="container px-4 py-12">
+        <h3 class="section-title">Universo Kix</h3>
+        <p>Historia, valores y colaboraciones que construyen la marca.</p>
+        <div class="universe-grid">
+          <article class="card simple-card">
+            <img src="https://via.placeholder.com/300x160?text=Collab" alt="collab" />
+            <h4>Colaboraciones</h4>
+            <p>Ediciones especiales con artistas y marcas.</p>
+          </article>
+          <article class="card simple-card">
+            <img src="https://via.placeholder.com/300x160?text=Materials" alt="materials" />
+            <h4>Materiales</h4>
+            <p>Materiales premium y procesos sostenibles.</p>
+          </article>
+          <article class="card simple-card">
+            <img src="https://via.placeholder.com/300x160?text=Culture" alt="culture" />
+            <h4>Cultura</h4>
+            <p>La comunidad y eventos en torno a los drops.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Blog -->
+    <section id="blog" class="section">
+      <div class="container px-4 py-12">
+        <h3 class="section-title">Blog</h3>
+        <div id="blogGrid" class="blog-grid">
+          <!-- posts injected by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section">
+      <div class="container px-4 py-12">
+        <h3 class="section-title">FAQ</h3>
+        <div class="faq-list">
+          <details>
+            <summary>¿Cuál es el proceso de compra?</summary>
+            <p>Selecciona talla, añade al carrito y finaliza en el checkout.</p>
+          </details>
+          <details>
+            <summary>¿Cuánto tiempo tarda el envío?</summary>
+            <p>Normalmente 3-7 días hábiles dependiendo de la región.</p>
+          </details>
+          <details>
+            <summary>¿Cómo puedo autenticar un par exclusivo?</summary>
+            <p>Contáctanos con el número de serie para asistencia.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Cart Modal -->
+  <div id="cartModal" class="modal hidden" aria-hidden="true">
+    <div class="modal-panel">
+      <header class="modal-header">
+        <h4>Carrito (<span id="cartItemsCount">0</span>)</h4>
+        <button class="icon-btn" id="closeCart">✕</button>
+      </header>
+      <div class="modal-body" id="cartItemsContainer">
+        <!-- items injected -->
+      </div>
+      <footer class="modal-footer">
+        <div class="cart-summary">
+          <div><strong>Total:</strong> <span id="cartTotal">$0</span></div>
+          <div id="freeShippingMsg" class="muted small">Envío gratis a partir de $5,000</div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn" id="continueShopping">Seguir comprando</button>
+          <button class="btn btn-primary" id="checkoutBtn">Pagar</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Profile Modal -->
+  <div id="profileModal" class="modal hidden" aria-hidden="true">
+    <div class="modal-panel small">
+      <header class="modal-header">
+        <h4 id="profileTitle">Iniciar sesión</h4>
+        <button class="icon-btn" id="closeProfile">✕</button>
+      </header>
+
+      <div class="modal-body">
+        <form id="loginForm" class="auth-form">
+          <label>Nombre</label>
+          <input type="text" id="loginName" />
+          <label>Email</label>
+          <input type="email" id="loginEmail" />
+          <div class="form-actions">
+            <button class="btn" type="button" id="toRegister">Registrarme</button>
+            <button class="btn btn-primary" type="button" id="loginSubmit">Entrar</button>
+          </div>
+        </form>
+
+        <form id="registerForm" class="auth-form hidden">
+          <label>Nombre</label>
+          <input type="text" id="regName" />
+          <label>Email</label>
+          <input type="email" id="regEmail" />
+          <label>Contraseña</label>
+          <input type="password" id="regPassword" />
+          <div class="form-actions">
+            <button class="btn" type="button" id="toLogin">Ya tengo cuenta</button>
+            <button class="btn btn-primary" type="button" id="registerSubmit">Registrar</button>
+          </div>
+        </form>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast container -->
+  <div id="toasts" class="toasts"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
